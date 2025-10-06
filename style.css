@@ -1,0 +1,58 @@
+@charset "utf-8";
+@font-face{
+	font-family: f1;
+	src: url("font/Vazirmatn-Bold.ttf");
+}        
+        body {
+            //font-family: 'Tajawal', sans-serif;
+			font-family: f1;
+            background-color: #f9fafb;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-badge {
+            animation: bounce 0.5s;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .hamburger-menu {
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger-menu.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-menu.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        .mobile-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .mobile-menu.open {
+            max-height: 1000px;
+        }
+        
+        .slider-item {
+            transition: all 0.5s ease;
+        }

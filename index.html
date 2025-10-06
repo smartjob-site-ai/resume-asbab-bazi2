@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه اسباب‌بازی | دنیای شادی کودکان</title>
+	
+    <script src="https://cdn.tailwindcss.com"></script>
+	
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="style.css" rel="stylesheet" type="text/css">
+</head>
+<body class="bg-gray-50">
+    <!-- هدر سایت -->
+    <header class="bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- لوگو و نام فروشگاه -->
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <i class="fas fa-child text-3xl text-yellow-300"></i>
+                    <h1 class="text-2xl font-bold">دنیای اسباب‌بازی</h1>
+                </div>
+                
+                <!-- منوی ناوبری اصلی - دسکتاپ -->
+                <nav class="hidden md:flex items-center space-x-6 space-x-reverse">
+                    <a href="#" class="hover:text-yellow-300 transition">خانه</a>
+                    
+                    <div class="dropdown relative">
+                        <button class="hover:text-yellow-300 transition flex items-center">
+                            محصولات
+                            <i class="fas fa-chevron-down mr-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu absolute hidden bg-white text-gray-800 rounded shadow-lg mt-2 py-2 w-48 right-0">
+                            <a href="#" class="block px-4 py-2 hover:bg-blue-100">همه محصولات</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-blue-100">اسباب‌بازی آموزشی</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-blue-100">عروسک‌ها</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-blue-100">ماشین‌ها</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-blue-100">ساختنی‌ها</a>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="hover:text-yellow-300 transition">درباره ما</a>
+                    <a href="#" class="hover:text-yellow-300 transition">تماس با ما</a>
+                </nav>
+                
+                <!-- بخش جستجو و سبد خرید -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="hidden md:block relative">
+                        <input type="text" placeholder="جستجوی محصول..." class="rounded-full py-1 px-4 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-300 w-64">
+                        <button class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="cart-button" class="hover:text-yellow-300 transition">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="cart-badge absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                    
+                    <!-- منوی همبرگر برای موبایل -->
+                    <button id="hamburger" class="md:hidden hamburger-menu flex flex-col space-y-1.5">
+                        <span class="bar block w-6 h-1 bg-white rounded"></span>
+                        <span class="bar block w-6 h-1 bg-white rounded"></span>
+                        <span class="bar block w-6 h-1 bg-white rounded"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- منوی موبایل -->
+            <div id="mobile-menu" class="mobile-menu md:hidden bg-blue-600 mt-2 rounded-lg">
+                <div class="px-4 py-3">
+                    <div class="mb-3">
+                        <input type="text" placeholder="جستجوی محصول..." class="rounded-full py-1 px-4 text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-300 w-full">
+                    </div>
+                    <a href="#" class="block py-2 border-b border-blue-400">خانه</a>
+                    <div class="accordion">
+                        <button class="w-full flex justify-between items-center py-2 border-b border-blue-400">
+                            محصولات
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content hidden bg-blue-700 rounded px-4 py-2">
+                            <a href="#" class="block py-1">همه محصولات</a>
+                            <a href="#" class="block py-1">اسباب‌بازی آموزشی</a>
+                            <a href="#" class="block py-1">عروسک‌ها</a>
+                            <a href="#" class="block py-1">ماشین‌ها</a>
+                            <a href="#" class="block py-1">ساختنی‌ها</a>
+                        </div>
+                    </div>
+                    <a href="#" class="block py-2 border-b border-blue-400">درباره ما</a>
+                    <a href="#" class="block py-2">تماس با ما</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- اسلایدر محصولات ویژه -->
+    <section class="relative bg-gradient-to-r from-yellow-100 to-blue-100 py-8 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-600">محصولات ویژه</h2>
+            
+            <div class="relative h-64 md:h-96 overflow-hidden rounded-xl shadow-lg">
+                <div id="slider" class="flex h-full transition-transform duration-500">
+                    <div class="slider-item flex-shrink-0 w-full h-full">
+                        <div class="flex flex-col md:flex-row items-center h-full">
+                            <div class="md:w-1/2 p-6 md:p-10">
+                                <h3 class="text-2xl md:text-3xl font-bold text-blue-700 mb-3">ست ساختنی مهندسی</h3>
+                                <p class="text-gray-700 mb-4">پرورش خلاقیت و مهارت‌های مهندسی برای کودکان 6 تا 12 سال</p>
+                                <button class="bg-yellow-400 hover:bg-yellow-500 text-blue-800 font-bold py-2 px-6 rounded-full transition">مشاهده محصول</button>
+                            </div>
+                            <div class="md:w-1/2 flex justify-center">
+                                <img src="imgs/robot (1).png" alt="ست ساختنی مهندسی" class="h-48 md:h-80 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-item flex-shrink-0 w-full h-full">
+                        <div class="flex flex-col md:flex-row items-center h-full">
+                            <div class="md:w-1/2 p-6 md:p-10">
+                                <h3 class="text-2xl md:text-3xl font-bold text-blue-700 mb-3">عروسک هوشمند آموزشی</h3>
+                                <p class="text-gray-700 mb-4">یادگیری زبان انگلیسی همراه با بازی و سرگرمی برای کودکان 3 تا 8 سال</p>
+                                <button class="bg-yellow-400 hover:bg-yellow-500 text-blue-800 font-bold py-2 px-6 rounded-full transition">مشاهده محصول</button>
+                            </div>
+                            <div class="md:w-1/2 flex justify-center">
+                                <img src="imgs/s (3).png" alt="عروسک هوشمند آموزشی" class="h-48 md:h-80 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="prev-slide" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-blue-600 p-2 rounded-full shadow-md">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button id="next-slide" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-blue-600 p-2 rounded-full shadow-md">
+                    <i class="fas fa-chevron-left">&nbsp;</i>
+                </button>
+                
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100" data-index="0"></button>
+                    <button class="slider-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100" data-index="1"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دسته‌بندی‌های محصولات -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-600">دسته‌بندی محصولات</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="#" class="category-card bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 mx-auto mb-3 flex items-center justify-center">
+                        <i class="fas fa-car text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-blue-700">ماشین‌ها</h3>
+                    <p class="text-sm text-gray-600 mt-1">25 محصول</p>
+                </a>
+                
+                <a href="#" class="category-card bg-gradient-to-br from-red-100 to-red-200 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 mx-auto mb-3 flex items-center justify-center">
+                        <i class="fas fa-robot text-3xl text-red-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-red-700">عروسک‌ها</h3>
+                    <p class="text-sm text-gray-600 mt-1">18 محصول</p>
+                </a>
+                
+                <a href="#" class="category-card bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 mx-auto mb-3 flex items-center justify-center">
+                        <i class="fas fa-puzzle-piece text-3xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-yellow-700">ساختنی‌ها</h3>
+                    <p class="text-sm text-gray-600 mt-1">32 محصول</p>
+                </a>
+                
+                <a href="#" class="category-card bg-gradient-to-br from-green-100 to-green-200 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition">
+                    <div class="bg-white rounded-full p-4 w-20 h-20 mx-auto mb-3 flex items-center justify-center">
+                        <i class="fas fa-book text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-green-700">آموزشی</h3>
+                    <p class="text-sm text-gray-600 mt-1">15 محصول</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- فیلترها و لیست محصولات -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- بخش فیلترها -->
+                <div class="md:w-1/4 bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="font-bold text-lg mb-4 text-blue-600 border-b pb-2">فیلتر محصولات</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 flex justify-between items-center">
+                            <span>گروه سنی</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-500">
+                                <span>0-3 سال</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-500">
+                                <span>3-6 سال</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-500">
+                                <span>6-9 سال</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-500">
+                                <span>9-12 سال</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 flex justify-between items-center">
+                            <span>محدوده قیمت</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="radio" name="price" class="text-blue-500">
+                                <span>همه قیمت‌ها</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="radio" name="price" class="text-blue-500">
+                                <span>زیر 100 هزار تومان</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="radio" name="price" class="text-blue-500">
+                                <span>100 تا 300 هزار تومان</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="radio" name="price" class="text-blue-500">
+                                <span>بالای 300 هزار تومان</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg transition">
+                        اعمال فیلترها
+                    </button>
+                </div>
+                
+                <!-- لیست محصولات -->
+                <div class="md:w-3/4">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-blue-600">همه محصولات</h3>
+                        
+                        <div class="flex items-center space-x-2 space-x-reverse">
+                            <span class="text-gray-600">مرتب‌سازی:</span>
+                            <select class="border rounded-lg px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                                <option>پربازدیدترین</option>
+                                <option>جدیدترین</option>
+                                <option>ارزان‌ترین</option>
+                                <option>گران‌ترین</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- محصول 1 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/a (1).png" alt="اسباب‌بازی ساختنی" class="w-full h-48 object-cover">
+                                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">جدید</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">ست ساختنی 250 قطعه</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.8</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">مناسب برای کودکان 6 تا 12 سال</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-blue-600">249,000 تومان</span>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محصول 2 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/f (1).png" alt="عروسک هوشمند" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">عروسک هوشمند بامزی</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.5</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">آموزش زبان انگلیسی برای کودکان 3 تا 8 سال</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-blue-600">189,000 تومان</span>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محصول 3 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/lego (1).png" alt="ماشین کنترلی" class="w-full h-48 object-cover">
+                                <span class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">پرفروش</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">ماشین کنترلی آفرود</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.9</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">کنترل از راه دور با برد 50 متر</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-blue-600">320,000 تومان</span>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محصول 4 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/m (1).png" alt="پازل آموزشی" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">پازل آموزشی حیوانات</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.3</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">مناسب برای کودکان 3 تا 6 سال</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-blue-600">75,000 تومان</span>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محصول 5 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/music (1).png" alt="ست دکتری" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">ست دکتری کودک</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.6</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">شامل 25 قطعه برای بازی نقش‌آفرینی</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-blue-600">120,000 تومان</span>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- محصول 6 -->
+                        <div class="product-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                            <div class="relative">
+                                <img src="imgs/puzlle (1).png" alt="ماشین پلیس" class="w-full h-48 object-cover">
+                                <span class="absolute top-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">تخفیف ویژه</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold text-lg text-gray-800">ماشین پلیس کنترلی</h4>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm text-gray-600 mr-1">4.7</span>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">با چراغ و آژیر واقعی</p>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="font-bold text-blue-600">250,000 تومان</span>
+                                        <span class="text-xs text-gray-500 line-through mr-2">290,000 تومان</span>
+                                    </div>
+                                    <button class="add-to-cart bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg text-sm transition">
+                                        <i class="fas fa-cart-plus ml-1"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- صفحه‌بندی -->
+                    <div class="flex justify-center mt-8">
+                        <nav class="flex items-center space-x-1 space-x-reverse">
+                            <button class="px-3 py-1 rounded-lg border bg-blue-500 text-white">1</button>
+                            <button class="px-3 py-1 rounded-lg border hover:bg-blue-50">2</button>
+                            <button class="px-3 py-1 rounded-lg border hover:bg-blue-50">3</button>
+                            <button class="px-3 py-1 rounded-lg border hover:bg-blue-50">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش مزایای فروشگاه -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8 text-blue-600">چرا دنیای اسباب‌بازی؟</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check-circle text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">کیفیت تضمینی</h3>
+                    <p class="text-gray-600">تمامی محصولات دارای گارانتی کیفیت و اصالت کالا هستند</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-truck text-3xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">ارسال سریع</h3>
+                    <p class="text-gray-600">ارسال به تمام نقاط کشور در کمترین زمان ممکن</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl text-center shadow-sm hover:shadow-md transition">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">پشتیبانی 24/7</h3>
+                    <p class="text-gray-600">پشتیبانی تلفنی و آنلاین در تمام ساعات روز</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- پاپ‌آپ سبد خرید -->
+    <div id="cart-popup" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-xl w-full max-w-md mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="p-4 border-b sticky top-0 bg-white z-10 flex justify-between items-center">
+                <h3 class="font-bold text-lg">سبد خرید شما</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-4">
+                <div id="cart-items" class="space-y-4">
+                    <!-- آیتم‌های سبد خرید به صورت داینامیک اضافه می‌شوند -->
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                        <p>سبد خرید شما خالی است</p>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4 mt-4">
+                    <div class="flex justify-between mb-2">
+                        <span>جمع کل:</span>
+                        <span id="cart-total" class="font-bold">0 تومان</span>
+                    </div>
+                    
+                    <button class="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition mt-2">
+                        پرداخت و تکمیل سفارش
+                    </button>
+                    
+                    <button class="w-full border border-blue-500 text-blue-500 hover:bg-blue-50 py-2 rounded-lg transition mt-2">
+                        ادامه خرید
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="bg-gray-800 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-child text-yellow-300 mr-2"></i>
+                        دنیای اسباب‌بازی
+                    </h3>
+                    <p class="text-gray-400">فروشگاه تخصصی اسباب‌بازی‌های آموزشی و سرگرمی برای کودکان</p>
+                    
+                    <div class="flex space-x-4 space-x-reverse mt-4">
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">دسترسی سریع</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">خانه</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">محصولات</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">درباره ما</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">خدمات مشتریان</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">پرسش‌های متداول</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">رویه بازگرداندن کالا</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">شرایط استفاده</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">حریم خصوصی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">تماس با ما</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-yellow-300 mt-1 ml-2"></i>
+                            <span class="text-gray-400">تهران، خیابان آزادی، پلاک 123</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-yellow-300 ml-2"></i>
+                            <span class="text-gray-400">021-12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-300 ml-2"></i>
+                            <span class="text-gray-400">info@toyworld.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>© 2023 دنیای اسباب‌بازی. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // مدیریت منوی همبرگر در موبایل
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+        
+        // مدیریت آکاردئون فیلترها در موبایل
+        const accordionButtons = document.querySelectorAll('.accordion button');
+        
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+        
+        // مدیریت اسلایدر محصولات ویژه
+        const slider = document.getElementById('slider');
+        const prevSlide = document.getElementById('prev-slide');
+        const nextSlide = document.getElementById('next-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        let currentSlide = 0;
+        const slideCount = document.querySelectorAll('.slider-item').length;
+        
+        function goToSlide(index) {
+            slider.style.transform = `translateX(-${index * 100}%)`;
+            currentSlide = index;
+            
+            // آپدیت دات‌های فعال
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('bg-opacity-100');
+                } else {
+                    dot.classList.remove('bg-opacity-100');
+                }
+            });
+        }
+        
+        prevSlide.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+            goToSlide(currentSlide);
+        });
+        
+        nextSlide.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slideCount;
+            goToSlide(currentSlide);
+        });
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                goToSlide(index);
+            });
+        });
+        
+        // اتو اسلاید
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slideCount;
+            goToSlide(currentSlide);
+        }, 5000);
+        
+        // مدیریت سبد خرید
+        const cartButton = document.getElementById('cart-button');
+        const cartPopup = document.getElementById('cart-popup');
+        const closeCart = document.getElementById('close-cart');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        
+        let cart = [];
+        
+        cartButton.addEventListener('click', () => {
+            cartPopup.classList.remove('hidden');
+            updateCartPopup();
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartPopup.classList.add('hidden');
+        });
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productCard = button.closest('.product-card');
+                const productName = productCard.querySelector('h4').textContent;
+                const productPrice = productCard.querySelector('span.font-bold').textContent;
+                const productImage = productCard.querySelector('img').src;
+                
+                // انیمیشن افزودن به سبد خرید
+                cartCount.classList.add('cart-badge');
+                setTimeout(() => {
+                    cartCount.classList.remove('cart-badge');
+                }, 500);
+                
+                // افزودن محصول به سبد خرید
+                const product = {
+                    name: productName,
+                    price: productPrice,
+                    image: productImage,
+                    quantity: 1
+                };
+                
+                cart.push(product);
+                cartCount.textContent = cart.length;
+                
+                // نمایش پاپ‌آپ سبد خرید
+                cartPopup.classList.remove('hidden');
+                updateCartPopup();
+            });
+        });
+        
+        function updateCartPopup() {
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                        <p>سبد خرید شما خالی است</p>
+                    </div>
+                `;
+                cartTotal.textContent = '0 تومان';
+                return;
+            }
+            
+            let itemsHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const priceNumber = parseInt(item.price.replace(/,/g, ''));
+                total += priceNumber * item.quantity;
+                
+                itemsHTML += `
+                    <div class="flex items-center border-b pb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                        <div class="mr-3 flex-1">
+                            <h4 class="font-medium">${item.name}</h4>
+                            <p class="text-sm text-gray-600">${item.price}</p>
+                        </div>
+                        <div class="flex items-center">
+                            <button class="quantity-btn px-2 py-1 border rounded" data-index="${index}" data-action="decrease">-</button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="quantity-btn px-2 py-1 border rounded" data-index="${index}" data-action="increase">+</button>
+                        </div>
+                        <button class="remove-btn text-red-500 hover:text-red-700 mr-3" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = itemsHTML;
+            cartTotal.textContent = total.toLocaleString() + ' تومان';
+            
+            // اضافه کردن ایونت‌های جدید برای دکمه‌های کمیت و حذف
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    const action = btn.getAttribute('data-action');
+                    
+                    if (action === 'increase') {
+                        cart[index].quantity += 1;
+                    } else if (action === 'decrease' && cart[index].quantity > 1) {
+                        cart[index].quantity -= 1;
+                    }
+                    
+                    updateCartPopup();
+                });
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    cartCount.textContent = cart.length;
+                    updateCartPopup();
+                });
+            });
+        }
+    </script>
+</body>
+</html>
